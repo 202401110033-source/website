@@ -1387,3 +1387,227 @@
         width: 100%;
       }
     }
+
+    /* Extra small screen tweaks for devices <=422px */
+    @media (max-width:422px) {
+      html,
+      body {
+        font-size: 14px;
+      }
+
+      .nav-inner {
+        padding: 0 8px;
+        min-height: 56px;
+      }
+
+      .brand-logo svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      .brand-logo span {
+        font-size: 0.95rem;
+      }
+
+      /* hide secondary nav buttons and surface compact search */
+      .nav-links > button {
+        display: none;
+      }
+
+      .nav-links .nav-profile {
+        padding: 5px 8px;
+      }
+
+      /* show compact search pill in small screens (centered, avoid overlap) */
+      .nav-inner {
+        position: relative;
+      }
+
+      .main-nav .nav-compact-search {
+        display: flex;
+        position: absolute;
+        left: 56px;
+        right: 56px;
+        top: 50%;
+        transform: translateY(-50%);
+        max-width: calc(100% - 112px);
+        margin: 0 auto;
+        z-index: 1001;
+      }
+
+      .brand-logo,
+      .nav-profile {
+        position: relative;
+        z-index: 1100;
+      }
+
+      .search-section {
+        padding: 72px 0 0 0;
+      }
+
+      .search-panel {
+        padding: 0 10px 12px;
+      }
+
+      /* On very small screens the full search-pill is too tall and causes
+         awkward rounded overflow. Replace the full pill with the compact
+         meta view for clarity. */
+      .search-panel .search-pill {
+        display: none;
+      }
+
+      .search-panel .search-meta {
+        display: block;
+        padding: 10px 12px;
+        background: #fff;
+        border-radius: 14px;
+        border: 1px solid #eee;
+        box-shadow: 0 6px 18px rgba(0,0,0,.06);
+      }
+
+      .search-meta span {
+        display: block;
+        font-size: .86rem;
+        padding: 6px 0;
+        color: var(--text-muted);
+      }
+
+      /* stack search segments for narrow widths */
+      .search-pill {
+        box-shadow: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .search-seg {
+        padding: 10px 12px;
+        font-size: .86rem;
+        border-right: none;
+        border-radius: 14px;
+      }
+
+      .search-seg strong {
+        font-size: .72rem;
+      }
+
+      .search-action {
+        height: 44px;
+        padding: 0 14px;
+        margin: 4px;
+        width: 100%;
+      }
+
+      /* reduce headline and sub sizes to avoid wrapping */
+      .section-title {
+        font-size: 1.2rem;
+      }
+
+      .section-sub {
+        font-size: .88rem;
+      }
+
+      /* compress section paddings */
+      .experience-section,
+      .dest-section,
+      .reviews-section,
+      .trust-section,
+      .host-banner,
+      footer {
+        padding: 2rem 0;
+      }
+
+      /* stack host banner columns */
+      .host-banner .row {
+        flex-direction: column;
+      }
+
+      .host-card {
+        min-height: 160px;
+        border-radius: 16px;
+      }
+
+      .listing-card {
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(17, 17, 17, .06);
+        overflow: hidden;
+      }
+
+      .listing-info {
+        padding: 0.85rem;
+      }
+
+      /* make lists wrap into a single column for readability */
+      .listings-row {
+        gap: .9rem;
+        flex-wrap: wrap;
+      }
+
+      .listing-card {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
+
+      .exp-card,
+      .rev-card,
+      .dest-card {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
+
+      .exp-grid,
+      .dest-grid,
+      .rev-grid {
+        gap: .9rem;
+      }
+
+      .footer-inner {
+        padding: 0 12px;
+      }
+
+      .footer-bottom {
+        gap: .5rem;
+        padding-top: 1rem;
+      }
+
+      .modal-box {
+        max-width: 480px;
+      }
+
+      .toast-stack {
+        left: 12px;
+        bottom: 12px;
+      }
+    }
+
+    /* Very narrow screens: hide brand text to avoid tight overlap */
+    @media (max-width:380px) {
+      .main-nav .nav-compact-search {
+        left: 48px;
+        right: 48px;
+        max-width: calc(100% - 96px);
+      }
+
+      .brand-logo span {
+        display: none;
+      }
+    }
+
+     /* User-requested breakpoints: hide compact search icon under 403px
+       and hide brand text under 421px */
+     @media (max-width:403px) {
+      .main-nav .nav-compact-search .cs-icon {
+        display: none;
+      }
+
+      .main-nav .nav-compact-search .cs-seg {
+        font-size: .8rem;
+        padding: 8px 8px;
+      }
+    }
+
+    @media (max-width:421px) {
+      .brand-logo span {
+        display: none;
+      }
+    }
